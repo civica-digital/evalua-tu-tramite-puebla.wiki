@@ -6,6 +6,9 @@ Comandos para configurar el proyecto.
 % touch config/env_variables.yml
 ```
 
+[config/env_variables.yml](env_variables.yml)  
+[config/database.yml](database.yml)  
+
 ## 2 Instalar gemas y correr migraciones
 
 ```
