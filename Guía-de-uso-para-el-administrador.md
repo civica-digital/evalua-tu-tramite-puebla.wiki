@@ -21,3 +21,13 @@ Tanto usuarios como administradores pueden filtrar los resultados de reportes po
 Al entrar a la vista detallada de un reporte, los administradores tienen la opción de cambiar el estado del reporte seleccionando el menú **Estatus** (que en este caso dice Cerrado)
 
 ![Actualizar status de reporte](http://f.cl.ly/items/0L1L0s1o2u243U2E3e1m/report_edit.png)
+
+### Administrar categorías
+
+Al regresar al panel de administración (como se indica en el primer paso), se visualiza la lista de categorías como se muestra en la imagen siguiente:
+
+![Lista de categorías](http://f.cl.ly/items/2x0l0K3i2L361x1E0p2A/category_show.png)
+
+Si hacemos clic en **Editar** podremos modificar la información de dicha categoría:
+
+![Editar categoría](http://f.cl.ly/items/391B310z1g1V113e0Z0w/category_edit.png)
