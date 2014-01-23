@@ -1,18 +1,36 @@
-Comandos para configurar el proyecto.
+_Reporte Ciudadano_ es una aplicación desarrollada con Ruby on Rails sencilla de instalar. 
 
-## 1 Agregar archivos de configuración:
+Para comenzar con la instalación es importante clonar el proyecto por medio del comando: 
+
+```console
+git clone git@github.com:CodeandoMexico/reporte-ciudadano.git
 ```
-% touch config/database.yml
-% touch config/env_variables.yml
+
+Una vez descargado el proyecto es necesario ejecutar el siguiente comando dentro de la carpeta donde se encuentra la aplicación para instalar los _gems_ necesarios: 
+
+```console
+bundle install
 ```
 
-[config/env_variables.yml](env_variables.yml)  
-[config/database.yml](database.yml)  
+Agregamos el archivo de configuración de la base de datos y editarlo con los contenidos del siguiente archivo de ejemplo [config/database.yml](database.yml)  
 
-## 2 Instalar gemas y correr migraciones
-
+```console
+touch config/database.yml
 ```
-% bundle install
-% rake db:setup
-% rails s
+
+Creamos nuestra base de datos y cargamos la información de prueba
+
+```console
+rake db:setup
+```
+
+Agregamos archivo con las llaves secretas y agregamos la información correspondiente de cada llave que se ocupa generar ([archivo de ejemplo](https://github.com/CodeandoMexico/reporte-ciudadano/wiki/application.yml))
+
+```console
+touch config/application.yml
+```
+
+¡Listo!
+```console
+rails server
 ```
