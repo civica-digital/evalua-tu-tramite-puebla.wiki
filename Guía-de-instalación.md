@@ -12,7 +12,7 @@ Una vez descargado el proyecto es necesario ejecutar el siguiente comando dentro
 bundle install
 ```
 
-Agregamos el archivo de configuración de la base de datos y editarlo con los contenidos del siguiente archivo de ejemplo [config/database.yml](database.yml)  
+Agregamos el archivo de configuración de la base de datos y editarlo con los contenidos del  [archivo de ejemplo](database.yml)  
 
 ```console
 touch config/database.yml
