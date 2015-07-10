@@ -4,11 +4,12 @@ para crear nuevas instancias de nuestra aplicación.
 ## Deployment con Docker
 
 Esta es la capa base para crear una instancia usando Chef y Compose.
-El repositorio mantiene un archivo *Dockerfile*, el cual extiende a la imagen *phusion passenger*.
-Es importante conocer que *Urbem* extiende la funcionalidad de la imagen, ya que esta incluye un 
-servidor *nginx* y un servidor de aplicaciones llamado *pushion passenger*. 
+El repositorio mantiene un archivo *Dockerfile*, el cual extiende a la imagen [*phusion/passenger-ruby22*](https://registry.hub.docker.com/u/phusion/passenger-ruby22/).
 
-*Phusion passenger* nos provee mayor facilidad de hacer deployment de aplicaciones además de mayor velocidad, seguridad cuando sirve nuestra aplicación.
+Es importante conocer que *Urbem* extiende la funcionalidad de la imagen, ya que esta incluye un 
+servidor *nginx* y un servidor de aplicaciones llamado (*pushion passenger*)[https://www.phusionpassenger.com/]. 
+
+*Phusion passenger* nos provee mayor facilidad al hacer deployment de aplicaciones, además de mayor velocidad, seguridad cuando sirve nuestra aplicación.
 
 ### Construcción de imagen
 
@@ -69,3 +70,44 @@ docker run -d --env-file keys.env --link postgres:postgres --link redis:redis --
 Ahora puedes consultar en el navegador la dirección `0.0.0.0:8080`.
 
 
+## Compose
+
+Conociendo lo anterior usar *compose* nos da mayor rapidez y facilidad. Esto nos permite crear conjuntos de servicios y administrarlos como si se tratara de uno solo.
+
+Todo lo que hicimos anterior mente se resume en dos pasos: Construcción y Ejecución.
+
+### Construcción
+
+Tuvimos como primer paso en la sección anterior el construir la imagen y para muchos es muy verboso pero
+con compose podemos reducirlo:
+
+```console
+docker-compose build
+```
+
+Eso es todo lo que necesitamos ya que en el archivo `docker-compose.yml` tiene los valores predefinidos  para la construcción.
+
+### Ejecución
+
+Desde este momento podemos empezar a iniciar la base de datos:
+
+```console
+docker-compose run urbem rake db:create
+```
+
+y 
+
+```console
+docker-compose run urbem rake db:migrate
+```
+
+Y creamos nuestra aplicación:
+
+```console
+docker-compose run -d urbem
+```
+
+Este ultimo comando crea o inicia los contenedores de las bases de datos y cualquier otros servicio que declaremos como dependencia de el servicio de `urbem`.
+
+*Compose* no solo es útil para quitar lo verboso y reducir el numero de pasos. También nos permite crear 
+conjuntos de servicios y administrar sus dependencias.
